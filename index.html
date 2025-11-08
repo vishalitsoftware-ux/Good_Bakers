@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Poppins&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+      <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cake Bakery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1 class="cake_bakery_top_heading">Cake Bakery</h1>
+   
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"><img src="good_bakers_logo.jpg" class="logo-img" alt=""></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Main</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Catalog</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Special Offer</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Reviews</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Contacts</a>
+        </li>
+
+          <li class="nav-item">
+          <a class="nav-link" href="#"> </a>
+            <p style="color: blueviolet;">📞 +91-1234567890 | ✉️ cakebakery@mail.com</p>
+        </li> 
+        
+      </ul>
+     
+    </div>
+  </div>
+</nav>
+
+ 
+  </header>
+
+  <section class="hero">
+    <h2>Delicious cakes <br> to order</h2>
+    <button>Choose a cake</button>
+
+    <img src="Strawberry cake.jpg" class="strawberry-cake" alt="">
+
+
+  </section>
+
+ 
+
+
+
+  <div>
+
+
+  <section class="catalog-section">
+    <h2 class="catalog-heading">Our catalog</h2>
+
+    <nav class="catalog-menu">
+      <a class="tab-link active" data-tab="cakes">Cakes</a>
+      <a class="tab-link" data-tab="cupcakes">Cupcakes</a>
+      <a class="tab-link" data-tab="cookies">Cookies</a>
+    </nav>
+
+    <div class="catalog-content">
+      <!-- Left side panel -->
+      <div class="side-panel">
+        <h3 class="side-heading">Filling</h3>
+        <p class="side-text">You can choose <strong>one of six</strong> toppings for the cake</p>
+        <ul class="filling-list">
+          <li>Snicker</li>
+          <li>Red velvet</li>
+          <li>Oreo cheese</li>
+          <li>Cherry bomb</li>
+          <li>Berry</li>
+          <li>Bounty</li>
+        </ul>
+        <button class="order-btn">To Order</button>
+      </div>
+
+      <!-- Cakes -->
+      <div class="cake-grid active" id="cakes">
+        <img src="cakes catalog_1.jpeg" alt="Cake 1">
+        <img src="cakes catalog_2.jpeg" alt="Cake 2">
+        <img src="cakes catalog_3.jpeg" alt="Cake 3">
+        <img src="cakes catalog_4.jpeg" alt="Cake 4">
+        <img src="cakes catalog_5.jpeg" alt="Cake 5">
+        <img src="cakes catalog_6.jpeg" alt="Cake 6">
+      </div>
+
+      <!-- Cupcakes -->
+      <div class="cake-grid" id="cupcakes">
+        <img src="Cupcake_1.jpeg" alt="Cupcake 1">
+        <img src="Cupcake_2.jpeg" alt="Cupcake 2">
+        <img src="Cupcake_3.jpeg" alt="Cupcake 3">
+        <img src="Cupcake_4.jpeg" alt="Cupcake 4">
+        <img src="Cupcake_5.jpeg" alt="Cupcake 5">
+        <img src="Cupcake_6.jpeg" alt="Cupcake 6">
+        
+      </div>
+
+      <!-- Cookies -->
+      <div class="cake-grid" id="cookies">
+        <img src="cookies_1.jpeg" alt="Cookie 1">
+        <img src="cookies_2.jpeg" alt="Cookie 2">
+        <img src="cookies_3.jpeg" alt="Cookie 3">
+        <img src="cookies_4.jpeg" alt="Cookie 4">
+        <img src="cookies_5.jpeg" alt="Cookie 5">
+        <img src="cookies_6.jpeg" alt="Cookie 6">
+      </div>
+    </div>
+
+    <div class="catalog-footer">
+     <!-- <p>01 / 05</p> -->
+    </div>
+  </section>
+
+  <script>
+    // --- Tab switching with fade animation ---
+    const tabs = document.querySelectorAll(".tab-link");
+    const grids = document.querySelectorAll(".cake-grid");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        // Remove active states
+        tabs.forEach(t => t.classList.remove("active"));
+        grids.forEach(g => g.classList.remove("active"));
+
+        // Activate selected tab + grid
+        tab.classList.add("active");
+        const targetGrid = document.getElementById(tab.dataset.tab);
+        targetGrid.classList.add("active");
+      });
+    });
+  </script>
+
+
+    <section id="about" class="about-section">
+  <h2>About Us</h2>
+  <p>
+    We specialize in selling cakes, cupcakes, and cookies to order, but we also have two cozy cafes. In them, you can not only try some of the best cakes in our city, but also enjoy a wonderful time with the whole family. We allow people to order individual cakes according to their design for any holiday — birthdays, weddings, or special celebrations.
+  </p>
+
+</section>
+
+  </div>
+
+  <div>
+   <section class="offer-section">
+    <div class="offer-card">
+      <h2 class="offer-title">Special offer</h2>
+      <p class="offer-text">
+        When you buy three cakes of 1 kilogram or two cakes of 1.5 kilogram, 
+        you get a kilogram cake as a gift.
+      </p>
+   <!--   <a href="#" class="order-button">To Order</a> -->
+    </div>
+
+    <div class="offer-image">
+      <img src="chocholate_cake.png" alt="Delicious chocolate cake with berries">
+    </div>
+  </section>
+
+
+  </div>
+
+  <div>
+ <section class="contact-section">
+    <div class="image-side">
+      <img src="lady cake maker.png" alt="Bakery chef cutting cake">
+    </div>
+
+    <div class="contact-card">
+      <h2 class="heading-script">Our contacts</h2>
+      <p><strong>Phone:</strong><br> +91-1234567890</p>
+      <p><strong>E-mail:</strong><br> <a href="mailto:cakebakery@mail.com">cakebakery@mail.com</a></p>
+      <p><strong>Address:</strong><br> Good Bakers,<br> Dehradun, Uttrakhand, 000000</p>
+      <hr>
+      <p>728 Howard Street<br> Staten Island, NY 10314</p>
+    </div>
+  </section>
+
+  </div>
+ 
+ 
+ 
+  
+
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+</body>
+</html>
